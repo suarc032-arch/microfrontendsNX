@@ -1,16 +1,44 @@
 import styled from '@emotion/styled';
 import NxWelcome from './nx-welcome';
+import RemoteButton from './remote-button';
 
 import { Route, Routes, Link } from 'react-router-dom';
 
 const StyledApp = styled.div`
-  // Your style here
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+`;
+
+const MicrofrontendSection = styled.div`
+  margin: 40px 0;
+  padding: 20px;
+  border: 2px solid #007bff;
+  border-radius: 8px;
+  background-color: #f8f9fa;
 `;
 
 export function App() {
+  const handleRemoteButtonClick = () => {
+    alert('Remote button clicked from main app!');
+  };
+
   return (
     <StyledApp>
+      {/* @ts-ignore */}
       <NxWelcome title="@mf-cursor/mf-cursor" />
+
+      <MicrofrontendSection>
+        <h2>Microfrontend Integration</h2>
+        <p>This button below is loaded from the button-app microfrontend:</p>
+        {/* @ts-ignore */}
+        <RemoteButton 
+          onClick={handleRemoteButtonClick} 
+          variant="primary"
+        >
+          Remote Button from Microfrontend
+        </RemoteButton>
+      </MicrofrontendSection>
 
       {/* START: routes */}
       {/* These routes and navigation have been generated for you */}

@@ -2,7 +2,14 @@
   "name": "@mf-cursor/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "start": "concurrently \"npx nx serve mf-cursor\" \"npx nx serve button-app\"",
+    "start:main": "npx nx serve mf-cursor",
+    "start:button": "npx nx serve button-app",
+    "build": "npx nx build mf-cursor && npx nx build button-app",
+    "build:main": "npx nx build mf-cursor",
+    "build:button": "npx nx build button-app"
+  },
   "private": true,
   "dependencies": {
     "@emotion/react": "11.11.1",
@@ -22,7 +29,7 @@
     "@nx/js": "21.3.8",
     "@nx/react": "21.3.8",
     "@nx/web": "21.3.8",
-    "@nx/webpack": "21.3.8",
+    "@nx/webpack": "^21.3.8",
     "@nx/workspace": "21.3.8",
     "@pmmmwh/react-refresh-webpack-plugin": "^0.5.7",
     "@svgr/webpack": "^8.0.1",
@@ -33,21 +40,27 @@
     "@types/node": "^20.0.0",
     "@types/react": "19.0.0",
     "@types/react-dom": "19.0.0",
+    "babel-loader": "^10.0.0",
+    "concurrently": "^8.2.2",
+    "css-loader": "^7.1.2",
     "eslint": "^9.8.0",
     "eslint-config-prettier": "^10.0.0",
     "eslint-plugin-import": "2.31.0",
     "eslint-plugin-jsx-a11y": "6.10.1",
     "eslint-plugin-react": "7.35.0",
     "eslint-plugin-react-hooks": "5.0.0",
+    "html-webpack-plugin": "^5.6.3",
     "nx": "21.3.8",
     "prettier": "^2.6.2",
     "react-refresh": "^0.10.0",
+    "style-loader": "^4.0.0",
     "tslib": "^2.3.0",
     "typescript": "~5.8.2",
     "typescript-eslint": "^8.29.0",
     "webpack-cli": "^5.1.4"
   },
   "workspaces": [
-    "apps/*"
+    "apps/*",
+    "button-app"
   ]
 }
